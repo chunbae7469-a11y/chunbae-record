@@ -230,6 +230,12 @@ body.has-dock .wrap{padding-bottom:96px}
  .snts .snt:first-child{margin-top:0}
  .snts > br{display:none}
 }
+
+/* v59 휴대폰 접기(2026-11-30) — 휴대폰+자바스크립트일 때만 · 접힌 조각은 «자세히» 단추로 펼침 · PC·자바스크립트 꺼짐 = 전부 보임 */
+.mmore{display:none}
+html.mfold .mc:not(.open) .mx{display:none}
+html.mfold .mmore{display:inline-block;margin:4px 0 0;padding:3px 9px;font:inherit;font-size:11px;font-weight:700;color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:4px;cursor:pointer;text-indent:0}
+html.mfold .cap .mmore{display:block;width:max-content;max-width:100%;white-space:normal;text-align:left}
 </style>
 <noscript><style>.ypane{display:block}</style></noscript>
 </head>
@@ -256,7 +262,7 @@ body.has-dock .wrap{padding-bottom:96px}
 
 <div class="head" id="s-top">
   <div class="rate"><span class="big num">93%</span><span class="lb">2026년 승률</span><span class="lb" style="font-size:13px;font-weight:600;color:var(--dim)">· 선물 익절 평균 <span class="num">+151.99%</span> · 최고 청산 <span class="num">+512.23%</span> · 최대 손절 <span class="num">-43.09%</span></span>
-    <span class="cap segs"><span class="seg seg0">— 연구소 채널 2026년 공식 보고 기준 (<span class="nw">2026-01-01 ~ 2026-11-29</span> 집계 · 익절 27 · 손절 2 · 본절 2)</span><i class="dot"> · </i><span class="seg">승률 = 익절 ÷ (익절 + 손절)</span><i class="dot"> · </i><span class="seg">본절 제외</span><i class="dot"> · </i><span class="seg">표 한 줄을 한 번으로 셈(분할 익절은 차수마다 한 번)</span><i class="dot"> · </i><span class="seg">익절 27 중 8건은 현물 분석 글의 목표·구간 도달 또는 한때 상승(배율 없음 · 포지션 청산 글 아님)</span><i class="dot"> · </i><span class="seg">선물 익절 평균은 2026년 익절 18건(현물 분석 글 8건 · 수익률 숫자 없는 1건 제외 · 그 1건은 결과 글·청산 카드 없이 제 진술로 넣은 익절)의 원문 표기 수익률 단순 평균(배율 반영 · 증거금 대비 · 계좌 수익률 아님 · USELESS 1건은 2차 익절가 기준 계산값 · 현재가 기준 평가 카드 5건과 실현·미실현 표기가 없는 카드 1건 포함 · BULLA 1건은 '5일 마감' 표 값)</span><i class="dot"> · </i><span class="seg">결과 글이 없는 남은 물량 본절은 제 진술로 넣은 1건만 셈</span><i class="dot"> · </i><span class="seg">2026년 채널에서 지워진 글 53개(글 번호 기준)와 결과 글이 없는 그 밖의 자리는 집계 밖</span><i class="dot"> · </i><span class="seg">최고 청산·최대 손절은 2026년 청산 중 수익률과 원문 결과 글이 둘 다 있는 것에서 한 건씩(배율 반영 · 계좌 수익률 아님)</span><i class="dot"> · </i><span class="seg">2025년까지의 지난 기록은 승률 계산 밖</span></span></div>
+    <span class="cap segs mc"><span class="seg seg0">— 연구소 채널 2026년 공식 보고 기준 (<span class="nw">2026-01-01 ~ 2026-11-29</span> 집계 · 익절 27 · 손절 2 · 본절 2)</span><i class="dot"> · </i><span class="seg">승률 = 익절 ÷ (익절 + 손절)</span><i class="dot"> · </i><span class="seg">본절 제외</span><i class="dot"> · </i><span class="seg">표 한 줄을 한 번으로 셈(분할 익절은 차수마다 한 번)</span><i class="dot"> · </i><span class="seg">익절 27 중 8건은 현물 분석 글의 목표·구간 도달 또는 한때 상승(배율 없음 · 포지션 청산 글 아님)</span><i class="dot"> · </i><span class="seg">선물 익절 평균은 2026년 익절 18건(현물 분석 글 8건 · 수익률 숫자 없는 1건 제외 · 그 1건은 결과 글·청산 카드 없이 제 진술로 넣은 익절)의 원문 표기 수익률 단순 평균(배율 반영 · 증거금 대비 · 계좌 수익률 아님 · USELESS 1건은 2차 익절가 기준 계산값 · 현재가 기준 평가 카드 5건과 실현·미실현 표기가 없는 카드 1건 포함 · BULLA 1건은 '5일 마감' 표 값)</span><i class="dot"> · </i><span class="seg mx">결과 글이 없는 남은 물량 본절은 제 진술로 넣은 1건만 셈</span><i class="dot"> · </i><span class="seg">2026년 채널에서 지워진 글 53개(글 번호 기준)와 결과 글이 없는 그 밖의 자리는 집계 밖</span><i class="dot"> · </i><span class="seg">최고 청산·최대 손절은 2026년 청산 중 수익률과 원문 결과 글이 둘 다 있는 것에서 한 건씩(배율 반영 · 계좌 수익률 아님)</span><i class="dot"> · </i><span class="seg mx">2025년까지의 지난 기록은 승률 계산 밖</span></span></div>
   <h1>2026년 익절 <em>27</em>번, 손절 <u>2</u>번.</h1>
   <p>모든 기록에 원문 링크가 붙고, 실시간 손익 카드와 사진 3,659장 이상이 채팅방에 그대로 쌓여 있습니다.</p>
   <div class="hcta" id="hero-cta">
@@ -429,7 +435,7 @@ body.has-dock .wrap{padding-bottom:96px}
   <div class="it wk"><div class="l"><div class="d num"><span class="nw">2026-11-23 ~ 2026-11-29</span></div>
     <div class="p"><span class="side etc">33자리</span><span class="num">익절 28 · 손절 4 · 본절 1</span></div>
     <div class="wbar" role="img" aria-label="익절 28, 손절 4, 본절 1"><i class="w" style="flex:28" title="익절 28"></i><i class="l" style="flex:4" title="손절 4"></i><i class="z" style="flex:1" title="본절 1"></i></div>
-    <div class="sub2 segs"><span class="seg seg0">손절 AMDL&nbsp;숏 · GUA&nbsp;롱 · BTC&nbsp;숏 · ACE&nbsp;롱</span><i class="dot"> · </i><span class="seg">본절 MMT&nbsp;롱</span><i class="dot"> · </i><span class="seg"><span class="nw">진행 중 2자리는 결과가 나면 반영</span></span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">손절 AMDL&nbsp;숏 · GUA&nbsp;롱 · BTC&nbsp;숏 · ACE&nbsp;롱</span><i class="dot"> · </i><span class="seg mx">본절 MMT&nbsp;롱</span><i class="dot"> · </i><span class="seg"><span class="nw">진행 중 2자리는 결과가 나면 반영</span></span></div></div>
     <div class="r"><div class="roi wr num">87.5%</div><div class="wl">승률</div><a class="ev" href="https://www.threads.com/@chunbae7469/post/DgVYlyFn7I-" target="_blank">표 원문</a></div></div>
   <div class="it wk"><div class="l"><div class="d num"><span class="nw">2026-11-16 ~ 2026-11-22</span></div>
     <div class="p"><span class="side etc">28자리</span><span class="num">익절 26 · 손절 2</span></div>
@@ -455,11 +461,11 @@ body.has-dock .wrap{padding-bottom:96px}
   <div class="it wk mo"><div class="l"><div class="d num"><b>2026년 9월</b> · 3주 합계 · <span class="nw">2026-09-07 ~ 2026-09-27</span></div>
     <div class="p"><span class="side etc">62자리</span><span class="num">익절 54 · 손절 5 · 본절 3</span></div>
     <div class="wbar" role="img" aria-label="익절 54, 손절 5, 본절 3"><i class="w" style="flex:54" title="익절 54"></i><i class="l" style="flex:5" title="손절 5"></i><i class="z" style="flex:3" title="본절 3"></i></div>
-    <div class="sub2 segs"><span class="seg seg0">손절 FLOCK&nbsp;롱 · GPRO&nbsp;롱 · LTC&nbsp;숏 · ARK&nbsp;숏 · RUNE&nbsp;롱</span><i class="dot"> · </i><span class="seg">본절 FORM&nbsp;롱 · SENT&nbsp;롱&nbsp;2건</span><i class="dot"> · </i><span class="seg"><span class="nw">표 원문 승률 94.6%</span>(진행 중 3건 제외)</span></div>
+    <div class="sub2 segs mc"><span class="seg seg0">손절 FLOCK&nbsp;롱 · GPRO&nbsp;롱 · LTC&nbsp;숏 · ARK&nbsp;숏 · RUNE&nbsp;롱</span><i class="dot"> · </i><span class="seg mx">본절 FORM&nbsp;롱 · SENT&nbsp;롱&nbsp;2건</span><i class="dot"> · </i><span class="seg"><span class="nw">표 원문 승률 94.6%</span>(진행 중 3건 제외)</span></div>
     <details class="mwd"><summary>주별 보기 · 표 원문 3개</summary><div class="mwi"><div class="mwh"><span class="nw">2026-09-07 ~ 2026-09-13</span><span>28자리 · 익절 25 · 손절 2 · 본절 1 · <span class="nw">승률 92.6%</span></span><a class="ev" href="https://t.me/REALchunbae/3361" target="_blank">표 원문</a></div><div class="mws">손절 FLOCK&nbsp;롱 · GPRO&nbsp;롱 · 본절 FORM&nbsp;롱 · 진행 중이던 1건은 익절로 마감(종목 원문 미공개) · 표 원문 승률 92.3%(진행 중 1건 제외)</div></div><div class="mwi"><div class="mwh"><span class="nw">2026-09-14 ~ 2026-09-21</span><span>원문 표기</span><span>17자리 · 익절 14 · 손절 1 · 본절 2 · <span class="nw">승률 93.3%</span></span><a class="ev" href="https://t.me/REALchunbae/3385" target="_blank">표 원문</a></div><div class="mws">손절 LTC&nbsp;숏(마감 뒤 확정, <a href="https://t.me/REALchunbae/3391" target="_blank">#3391</a>) · 본절 SENT&nbsp;롱&nbsp;2건 · 표 원문 승률 100.0%(진행 중 1건 제외)</div></div><div class="mwi"><div class="mwh"><span class="nw">2026-09-21 ~ 2026-09-27</span><span>17자리 · 익절 15 · 손절 2 · <span class="nw">승률 88.2%</span></span><a class="ev" href="https://t.me/REALchunbae/3402" target="_blank">표 원문</a></div><div class="mws">손절 ARK&nbsp;숏 · RUNE&nbsp;롱(마감 뒤 <span class="nw">2026-09-28</span> 확정, <a href="https://t.me/REALchunbae/3405" target="_blank">#3405</a>) · 표 원문 승률 93.8%(진행 중 1건 제외)</div></div></details></div>
     <div class="r"><div class="roi wr num">91.5%</div><div class="wl">승률</div></div></div>
 </div>
-<div class="band snts" style="border-left-color:var(--gray)"><span class="snt"><b>12주 합계</b> 익절 231 · 손절 25 · 본절 4이고, 본절을 빼고 센 승률은 90.2%(231/256)입니다.</span> <span class="snt">표 원문에서 진행 중이던 자리는 결과가 난 뒤 이 합계에 넣었습니다.</span> <span class="snt">2026-11-23 ~ 2026-11-29 주의 2자리는 아직 진행 중이라 넣지 않았습니다.</span><br><span class="snt">일기장 매매는 진입이 일기장에 올라가고, 연구소 채널에는 마감 글로 모아서 올라옵니다.</span> <span class="snt">그래서 위 <b>공식 승률</b>과 합치지 않습니다.</span> <span class="snt">자리별 종목과 수익률은 각 주의 표 원문에서 보실 수 있습니다.</span><br><span class="snt">달이 끝나면 그 달의 주간 마감을 한 줄로 합칩니다.</span> <span class="snt">9월과 10월에 걸친 <span class="nw">2026-09-28 ~ 2026-10-04</span> 주는 7일 중 나흘이 10월이라 10월 쪽에 둡니다.</span></div>
+<div class="band snts mc" style="border-left-color:var(--gray)"><span class="snt"><b>12주 합계</b> 익절 231 · 손절 25 · 본절 4이고, 본절을 빼고 센 승률은 90.2%(231/256)입니다.</span> <span class="snt">표 원문에서 진행 중이던 자리는 결과가 난 뒤 이 합계에 넣었습니다.</span> <span class="snt">2026-11-23 ~ 2026-11-29 주의 2자리는 아직 진행 중이라 넣지 않았습니다.</span><br><span class="snt mx">일기장 매매는 진입이 일기장에 올라가고, 연구소 채널에는 마감 글로 모아서 올라옵니다.</span> <span class="snt mx">그래서 위 <b>공식 승률</b>과 합치지 않습니다.</span> <span class="snt mx">자리별 종목과 수익률은 각 주의 표 원문에서 보실 수 있습니다.</span><br><span class="snt mx">달이 끝나면 그 달의 주간 마감을 한 줄로 합칩니다.</span> <span class="snt mx">9월과 10월에 걸친 <span class="nw">2026-09-28 ~ 2026-10-04</span> 주는 7일 중 나흘이 10월이라 10월 쪽에 둡니다.</span></div>
 
 <div class="lbl" id="s-certs"><h2>회원들의 수익 인증 — 904건<em class="h2p">(연구소 채널 카드 24장 포함)</em></h2><span>12장씩 넘겨 보기 · 수익률순·최신순 전환 · 채널·채팅방 원문 조사 · 승률·평균 계산에 넣지 않음</span></div>
 <div class="cards" id="cards-certs">
@@ -1368,12 +1374,12 @@ body.has-dock .wrap{padding-bottom:96px}
   <a class="cd" href="https://t.me/chunbae74/47068" target="_blank"><div class="pct num">+5.99%</div><div class="pair"><span class="s side lng">롱 12×</span>ALT</div><div class="dt num">2026-10-20 · 채팅방</div><div class="go2">원문 →</div></a>
   <a class="cd" href="https://t.me/chunbae74/47599" target="_blank"><div class="pct num">+4.88%</div><div class="pair"><span class="s side lng">롱 10×</span>JCT</div><div class="dt num">2026-11-05 · 채팅방</div><div class="go2">원문 →</div></a>
 </div>
-<div class="band snts" style="border-left-color:var(--tg)"><span class="snt">채널 원문과 채팅방 미디어를 조사해 거래소 카드 <b>904건</b>을 모아 수익률순으로 정리했습니다.</span> <span class="snt">그중 880건은 회원분들이 채팅방에 직접 올리거나 보내 주신 카드입니다.</span> <span class="snt">제 계정으로 확인된 카드는 이 목록에서 뺐습니다.</span> <span class="snt">다만 연구소 채널 글에 붙은 카드 가운데 계정 주인을 원문만으로 가를 수 없는 카드 24장도 이 목록에 있습니다.</span> <span class="snt">최근 카드는 목록 위 <b>최신순</b>을 누르면 날짜순으로 보실 수 있습니다.</span> <span class="snt">수익은 회원분들 실력과 시장 상황에 따라 다릅니다.</span> <span class="snt">카드 수익률은 카드를 찍은 순간의 값이라, 아직 팔지 않은 평가 수익도 섞여 있어 실제로 판 값과 다를 수 있습니다.</span></div>
-<div class="band snts" style="border-left-color:var(--gray)"><span class="snt"><b>회원 인증 카드는 승률·평균 계산에 넣지 않습니다.</b></span> <span class="snt">수익 인증만 모아서 <b>카드가 전부 플러스</b>이고, 손실 화면은 넣지 않았기 때문입니다.</span> <span class="snt">계정 주인을 원문만으로 가를 수 없는 연구소 채널 카드 24장도 계산에 넣지 않습니다.</span> <span class="snt">손절까지 포함한 성적은 <b>2026년 공식 보고</b>에서 보세요.</span></div>
-<div class="proof snts"><span class="snt"><b>이 카드들, 편집해서 보여 드리는 게 아닙니다.</b></span> <span class="snt">카드를 누르면 채널·채팅방의 그날 원문으로 이동합니다.</span>
+<div class="band snts mc" style="border-left-color:var(--tg)"><span class="snt">채널 원문과 채팅방 미디어를 조사해 거래소 카드 <b>904건</b>을 모아 수익률순으로 정리했습니다.</span> <span class="snt">그중 880건은 회원분들이 채팅방에 직접 올리거나 보내 주신 카드입니다.</span> <span class="snt mx">제 계정으로 확인된 카드는 이 목록에서 뺐습니다.</span> <span class="snt mx">다만 연구소 채널 글에 붙은 카드 가운데 계정 주인을 원문만으로 가를 수 없는 카드 24장도 이 목록에 있습니다.</span> <span class="snt mx">최근 카드는 목록 위 <b>최신순</b>을 누르면 날짜순으로 보실 수 있습니다.</span> <span class="snt">수익은 회원분들 실력과 시장 상황에 따라 다릅니다.</span> <span class="snt">카드 수익률은 카드를 찍은 순간의 값이라, 아직 팔지 않은 평가 수익도 섞여 있어 실제로 판 값과 다를 수 있습니다.</span></div>
+<div class="band snts mc" style="border-left-color:var(--gray)"><span class="snt"><b>회원 인증 카드는 승률·평균 계산에 넣지 않습니다.</b></span> <span class="snt">수익 인증만 모아서 <b>카드가 전부 플러스</b>이고, 손실 화면은 넣지 않았기 때문입니다.</span> <span class="snt">계정 주인을 원문만으로 가를 수 없는 연구소 채널 카드 24장도 계산에 넣지 않습니다.</span> <span class="snt mx">손절까지 포함한 성적은 <b>2026년 공식 보고</b>에서 보세요.</span></div>
+<div class="proof snts mc"><span class="snt"><b>이 카드들, 편집해서 보여 드리는 게 아닙니다.</b></span> <span class="snt">카드를 누르면 채널·채팅방의 그날 원문으로 이동합니다.</span>
 <span class="snt">채팅방 상단 프로필 → 미디어 탭에는 2023년부터 지금까지 쌓인 <b>사진·카드 3,659장 이상</b>이 날짜 순서 그대로 있습니다(+134.16% ETH 같은 카드 포함).</span>
-<span class="snt">BTC뿐 아니라 ETH·SOL·XRP·도지 같은 알트의 실시간 진입·청산 카드도 들어 있습니다.</span> <span class="snt">직접 넘겨 보고 판단하세요.</span>
-<br><span class="snt"><a class="go" href="https://t.me/chunbae74" target="_blank" rel="noopener">채팅방에서 원본 카드 확인&nbsp;→</a></span></div>
+<span class="snt mx">BTC뿐 아니라 ETH·SOL·XRP·도지 같은 알트의 실시간 진입·청산 카드도 들어 있습니다.</span> <span class="snt mx">직접 넘겨 보고 판단하세요.</span>
+<br><span class="snt mx"><a class="go" href="https://t.me/chunbae74" target="_blank" rel="noopener">채팅방에서 원본 카드 확인&nbsp;→</a></span></div>
 
 <div class="lbl" id="s-join"><h2>처음 오셨다면 — 이렇게 시작하세요</h2><span>채널·채팅방·일기장 모두 무료 · 텔레그램 앱에서 열립니다</span></div>
 <div class="steps">
@@ -1399,15 +1405,15 @@ body.has-dock .wrap{padding-bottom:96px}
 <div class="list">
   <div class="it"><div class="l"><div class="d num">2025-12-18</div>
     <div class="p"><span class="side lng">롱 20×</span><span class="num">ETH 2,926.61 → 3,001.74</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +51.33%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글의 다른 카드 30× +113.89%(미실현 표기 · 같은 카드가 회원 인증 목록에도 있음)</span><i class="dot"> · </i><span class="seg">가격 +2.6%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +51.33%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글의 다른 카드 30× +113.89%(미실현 표기 · 같은 카드가 회원 인증 목록에도 있음)</span><i class="dot"> · </i><span class="seg mx">가격 +2.6%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2984" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-11-10</div>
     <div class="p"><span class="side lng">롱 20×</span><span class="num">ETH 3,305.82 → 3,638.87</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"이더도 분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +10.1%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"이더도 분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +10.1%</span></div></div>
     <div class="r"><div class="roi up num">+201.49%</div><a class="ev" href="https://t.me/REALchunbae/2973" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-11-08</div>
     <div class="p"><span class="side lng">롱 20×</span><span class="num">100,760.4 → 103,341.8</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"비트는 분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +2.6%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"비트는 분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +2.6%</span></div></div>
     <div class="r"><div class="roi up num">+51.23%</div><a class="ev" href="https://t.me/REALchunbae/2972" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-10-20</div>
     <div class="p"><span class="side lng">롱</span>ETH 롱 분할 익절</div>
@@ -1419,7 +1425,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi dn num" style="font-size:13px">손절</div><a class="ev" href="https://t.me/REALchunbae/2966" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-10-04</div>
     <div class="p"><span class="side lng">롱 20×</span><span class="num">FLOKI 0.0000863 → 0.00011244</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +30.3%</span><i class="dot"> · </i><span class="seg">미실현(결과 글 없음)</span><i class="dot"> · </i><span class="seg">승률 집계 제외</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +30.3%</span><i class="dot"> · </i><span class="seg">미실현(결과 글 없음)</span><i class="dot"> · </i><span class="seg mx">승률 집계 제외</span></div></div>
     <div class="r"><div class="roi na num">+605.79%</div><a class="ev" href="https://t.me/REALchunbae/2960" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-09-19</div>
     <div class="p"><span class="side etc">현물</span>APX 분할 익절</div>
@@ -1431,11 +1437,11 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi zr num">+0.11%</div><a class="ev" href="https://t.me/REALchunbae/2943" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-08-27</div>
     <div class="p"><span class="side lng">롱 25×</span><span class="num">109,622.1 → 113,278</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +3.3%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +3.3%</span></div></div>
     <div class="r"><div class="roi up num">+83.37%</div><a class="ev" href="https://t.me/REALchunbae/2940" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-08-27</div>
     <div class="p"><span class="side lng">롱 20×</span><span class="num">ETH 4,537.58 → 4,654.63</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">연구소 계획 글(#2937 · 4.3k 부근까지 내려오면 롱 · 바로 오르면 취소)과 달리 급하게 잡은 자리</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +2.6%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">연구소 계획 글(#2937 · 4.3k 부근까지 내려오면 롱 · 바로 오르면 취소)과 달리 급하게 잡은 자리</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +2.6%</span></div></div>
     <div class="r"><div class="roi up num">+51.59%</div><a class="ev" href="https://t.me/REALchunbae/2938" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-08-23</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 분할 익절</div>
@@ -1443,7 +1449,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2935" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-08-20</div>
     <div class="p"><span class="side lng">롱 20×</span><span class="num">115,486.4 → 113,573.1</span></div>
-    <div class="sub2 segs"><span class="seg seg0">손절</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 -1.7%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">손절</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 -1.7%</span></div></div>
     <div class="r"><div class="roi dn num">-33.13%</div><a class="ev" href="https://t.me/REALchunbae/2932" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-08-16</div>
     <div class="p"><span class="side lng">롱</span>BTC 최종 목표가 도달</div>
@@ -1455,7 +1461,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num">+67.22%</div><a class="ev" href="https://t.me/REALchunbae/2929" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-07-17</div>
     <div class="p"><span class="side lng">롱 25×</span><span class="num">116,072 → 120,000</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +3.4%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +3.4%</span></div></div>
     <div class="r"><div class="roi up num">+84.60%</div><a class="ev" href="https://t.me/REALchunbae/2924" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-07-11</div>
     <div class="p"><span class="side lng">롱</span>BTC·ETH 롱 익절</div>
@@ -1463,27 +1469,27 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2918" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-06-25</div>
     <div class="p"><span class="side lng">롱 125×</span><span class="num">105,000.0 → 107,150.0</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"비트 분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +2.0%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"비트 분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +2.0%</span></div></div>
     <div class="r"><div class="roi up num">+250.82%</div><a class="ev" href="https://t.me/REALchunbae/2915" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-06-21</div>
     <div class="p"><span class="side lng">롱 20×</span><span class="num">104,346.2 → 102,712.6</span></div>
-    <div class="sub2 segs"><span class="seg seg0">손절</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 -1.6%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">손절</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 -1.6%</span></div></div>
     <div class="r"><div class="roi dn num">-31.31%</div><a class="ev" href="https://t.me/REALchunbae/2913" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-06-09</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">ETH 2,422 → 2,695.88</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"이더리움은 분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기 · 공정가)</span><i class="dot"> · </i><span class="seg">카드에 찍힌 공유 시각(2025-06-10)이 글보다 늦음</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +11.3%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"이더리움은 분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기 · 공정가)</span><i class="dot"> · </i><span class="seg">카드에 찍힌 공유 시각(2025-06-10)이 글보다 늦음</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +11.3%</span></div></div>
     <div class="r"><div class="roi up num">+113.07%</div><a class="ev" href="https://t.me/REALchunbae/2909" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-06-06</div>
     <div class="p"><span class="side lng">롱</span><span class="num">102,306.0 → 101,164.3</span></div>
-    <div class="sub2 segs"><span class="seg seg0">손절</span><i class="dot"> · </i><span class="seg">배율 표기 없는 카드</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 -1.1%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">손절</span><i class="dot"> · </i><span class="seg">배율 표기 없는 카드</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 -1.1%</span></div></div>
     <div class="r"><div class="roi dn num">-30.03%</div><a class="ev" href="https://t.me/REALchunbae/2908" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-05-07</div>
     <div class="p"><span class="side lng">롱 20×</span><span class="num">93,845.6 → 100,580.7</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +7.2%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +7.2%</span></div></div>
     <div class="r"><div class="roi up num">+143.52%</div><a class="ev" href="https://t.me/REALchunbae/2905" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-04-29</div>
     <div class="p"><span class="side sht">숏 20×</span><span class="num">94,314.0 → 94,188.6</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"비트 숏은 여기서 마감하고"(익절 낱말 없음)</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +0.1%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"비트 숏은 여기서 마감하고"(익절 낱말 없음)</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +0.1%</span></div></div>
     <div class="r"><div class="roi up num">+2.65%</div><a class="ev" href="https://t.me/REALchunbae/2903" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-04-23</div>
     <div class="p"><span class="side lng">롱</span>BTC 2차 익절</div>
@@ -1491,35 +1497,35 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2901" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-04-21</div>
     <div class="p"><span class="side sht">숏 20×</span><span class="num">84,742.6 → 85,319.8</span></div>
-    <div class="sub2 segs"><span class="seg seg0">손절</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 -0.7%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">손절</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 -0.7%</span></div></div>
     <div class="r"><div class="roi dn num">-13.62%</div><a class="ev" href="https://t.me/REALchunbae/2900" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-04-12</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">76,925.2 → 84,220.6</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"롱도 분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +9.5%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"롱도 분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +9.5%</span></div></div>
     <div class="r"><div class="roi up num">+94.83%</div><a class="ev" href="https://t.me/REALchunbae/2897" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-04-07</div>
     <div class="p"><span class="side sht">숏 20×</span><span class="num">83,041.2 → 78,200.0</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +5.8%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +5.8%</span></div></div>
     <div class="r"><div class="roi up num">+116.59%</div><a class="ev" href="https://t.me/REALchunbae/2895" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-03-10</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">84,753.4 → 81,300</span></div>
-    <div class="sub2 segs"><span class="seg seg0">손절</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 -4.1%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">손절</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 -4.1%</span></div></div>
     <div class="r"><div class="roi dn num">-40.74%</div><a class="ev" href="https://t.me/REALchunbae/2885" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-02-21</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">95,482.6 → 99,081.3</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">같은 카드가 회원 인증 목록에도 있음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +37.86%</span><i class="dot"> · </i><span class="seg">가격 +3.8%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">같은 카드가 회원 인증 목록에도 있음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +37.86%</span><i class="dot"> · </i><span class="seg mx">가격 +3.8%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2881" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-02-18</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">ETH 2,613.08 → 2,815.66</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +7.8%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +7.8%</span></div></div>
     <div class="r"><div class="roi up num">+77.36%</div><a class="ev" href="https://t.me/REALchunbae/2880" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-01-31</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">ETH 3,050 → 3,355.37</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"이더는 1차익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기 · 공정가)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +10.0%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"이더는 1차익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기 · 공정가)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +10.0%</span></div></div>
     <div class="r"><div class="roi up num">+99.92%</div><a class="ev" href="https://t.me/REALchunbae/2873" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-01-19</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">ETH 3,182.96 → 3,383.91</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"이더리움 분할익절하였고"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기 · 공정가)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +6.3%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"이더리움 분할익절하였고"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기 · 공정가)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +6.3%</span></div></div>
     <div class="r"><div class="roi up num">+63.00%</div><a class="ev" href="https://t.me/REALchunbae/2863" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-01-18</div>
     <div class="p"><span class="side lng">롱</span>ETH 롱 2차 익절가 도달</div>
@@ -1527,7 +1533,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2862" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2025-01-15</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">ETH 3,072.01 → 3,236.09</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"이더리움 분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기 · 공정가)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +5.3%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"이더리움 분할익절 하였습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기 · 공정가)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +5.3%</span></div></div>
     <div class="r"><div class="roi up num">+53.30%</div><a class="ev" href="https://t.me/REALchunbae/2860" target="_blank">원문 보기</a></div></div>
 </div>
 </div>
@@ -1536,11 +1542,11 @@ body.has-dock .wrap{padding-bottom:96px}
 <div class="list">
   <div class="it"><div class="l"><div class="d num">2024-12-27</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 1차 익절가 도착</div>
-    <div class="sub2 segs"><span class="seg seg0">"1차익절가 도착"</span><i class="dot"> · </i><span class="seg">자리 안내 글(#2850)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"1차익절가 도착"</span><i class="dot"> · </i><span class="seg mx">자리 안내 글(#2850)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2851" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-12-25</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">ETH 3,330 → 3,537.23</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"이더리움 분할익절했습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기 · 공정가)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +6.2%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"이더리움 분할익절했습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기 · 공정가)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +6.2%</span></div></div>
     <div class="r"><div class="roi up num">+62.10%</div><a class="ev" href="https://t.me/REALchunbae/2848" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-12-21</div>
     <div class="p"><span class="side etc">—</span>BTC·ETH 분할 익절</div>
@@ -1548,7 +1554,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2845" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-11-27</div>
     <div class="p"><span class="side lng">롱</span>BTC 단기 롱 분할 익절</div>
-    <div class="sub2 segs"><span class="seg seg0">"분할익절후 본절로스 걸어두었고"</span><i class="dot"> · </i><span class="seg">"남은 물량은 갈지 안 갈지 모르겠지만 97k,100k에 털도록 하겠습니다"</span><i class="dot"> · </i><span class="seg"><span class="nw">2024-12-05</span> "100k" 보고(#2837)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"분할익절후 본절로스 걸어두었고"</span><i class="dot"> · </i><span class="seg mx">"남은 물량은 갈지 안 갈지 모르겠지만 97k,100k에 털도록 하겠습니다"</span><i class="dot"> · </i><span class="seg mx"><span class="nw">2024-12-05</span> "100k" 보고(#2837)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2835" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-11-21</div>
     <div class="p"><span class="side lng">롱</span>익절가 전부 도달</div>
@@ -1580,23 +1586,23 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi zr num" style="font-size:13px">본절</div><a class="ev" href="https://t.me/REALchunbae/2812" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-09-30</div>
     <div class="p"><span class="side sht">숏 20×</span><span class="num">65,899.9 → 64,180.4</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"분할익절 본절로스 걸어두겠습니다"</span><i class="dot"> · </i><span class="seg">카드(실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +2.6%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"분할익절 본절로스 걸어두겠습니다"</span><i class="dot"> · </i><span class="seg">카드(실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +2.6%</span></div></div>
     <div class="r"><div class="roi up num">+52.18%</div><a class="ev" href="https://t.me/REALchunbae/2808" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-09-23</div>
     <div class="p"><span class="side sht">숏</span>BTC 숏 본절</div>
-    <div class="sub2 segs"><span class="seg seg0">"본절 터졌고 관망좀 하겠습니다"</span><i class="dot"> · </i><span class="seg"><span class="nw">2024-09-21</span> 분할 익절(#2803) 뒤 남은 물량</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"본절 터졌고 관망좀 하겠습니다"</span><i class="dot"> · </i><span class="seg mx"><span class="nw">2024-09-21</span> 분할 익절(#2803) 뒤 남은 물량</span></div></div>
     <div class="r"><div class="roi zr num" style="font-size:13px">본절</div><a class="ev" href="https://t.me/REALchunbae/2805" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-09-21</div>
     <div class="p"><span class="side sht">숏 25×</span><span class="num">63,825 → 62,373.5</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +2.3%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +2.3%</span></div></div>
     <div class="r"><div class="roi up num">+56.85%</div><a class="ev" href="https://t.me/REALchunbae/2803" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-09-16</div>
     <div class="p"><span class="side sht">숏 25×</span><span class="num">59,977.9 → 58,332.3</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"분할익절 본절로스 하겠습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +2.7%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"분할익절 본절로스 하겠습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +2.7%</span></div></div>
     <div class="r"><div class="roi up num">+68.59%</div><a class="ev" href="https://t.me/REALchunbae/2795" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-09-12</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">55,703.6 → 57,917.8</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"여기서 1차익절하고 본절로스 걸고"</span><i class="dot"> · </i><span class="seg">카드(실현 표기)는 같은 시각 사진 글(#2790)에</span><i class="dot"> · </i><span class="seg">같은 카드가 회원 인증 목록에도 있음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +39.74%</span><i class="dot"> · </i><span class="seg">가격 +4.0%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"여기서 1차익절하고 본절로스 걸고"</span><i class="dot"> · </i><span class="seg">카드(실현 표기)는 같은 시각 사진 글(#2790)에</span><i class="dot"> · </i><span class="seg">같은 카드가 회원 인증 목록에도 있음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +39.74%</span><i class="dot"> · </i><span class="seg mx">가격 +4.0%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2791" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-09-09</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 분할 익절</div>
@@ -1604,27 +1610,27 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2782" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-09-04</div>
     <div class="p"><span class="side lng">롱</span>BTC 새벽 롱 손절</div>
-    <div class="sub2 segs"><span class="seg seg0">"새벽에잡은 비트롱은 손절 나갔으며"</span><i class="dot"> · </i><span class="seg">차트만</span><i class="dot"> · </i><span class="seg">수익률 카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"새벽에잡은 비트롱은 손절 나갔으며"</span><i class="dot"> · </i><span class="seg mx">차트만</span><i class="dot"> · </i><span class="seg">수익률 카드 없음</span></div></div>
     <div class="r"><div class="roi dn num" style="font-size:13px">손절</div><a class="ev" href="https://t.me/REALchunbae/2777" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-09-01</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 1차 익절가 도착</div>
-    <div class="sub2 segs"><span class="seg seg0">"1차익절가 도착"</span><i class="dot"> · </i><span class="seg">자리 안내 글(#2773)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"1차익절가 도착"</span><i class="dot"> · </i><span class="seg mx">자리 안내 글(#2773)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2774" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-08-30</div>
     <div class="p"><span class="side sht">숏 30×</span><span class="num">60,551 → 59,354</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +58.53%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 카드가 회원 인증 목록에도 있음</span><i class="dot"> · </i><span class="seg">가격 +2.0%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +58.53%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 카드가 회원 인증 목록에도 있음</span><i class="dot"> · </i><span class="seg mx">가격 +2.0%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2772" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-08-29</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">58,681.6 → 60,368.5</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"분할익절 하고 본절로스 걸어놓았습니다"</span><i class="dot"> · </i><span class="seg">카드(실현 표기)는 2분 뒤 사진 글(#2770)에</span><i class="dot"> · </i><span class="seg">같은 카드가 회원 인증 목록에도 있음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +28.74%</span><i class="dot"> · </i><span class="seg">가격 +2.9%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"분할익절 하고 본절로스 걸어놓았습니다"</span><i class="dot"> · </i><span class="seg">카드(실현 표기)는 2분 뒤 사진 글(#2770)에</span><i class="dot"> · </i><span class="seg">같은 카드가 회원 인증 목록에도 있음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +28.74%</span><i class="dot"> · </i><span class="seg mx">가격 +2.9%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2769" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-08-24</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 남은 물량 63k 도착</div>
-    <div class="sub2 segs"><span class="seg seg0">"비트코인 63k 도착"</span><i class="dot"> · </i><span class="seg">앞 글(#2765)에서 남은 물량 목표로 적은 값</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"비트코인 63k 도착"</span><i class="dot"> · </i><span class="seg mx">앞 글(#2765)에서 남은 물량 목표로 적은 값</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2766" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-08-18</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">56,938.7 → 60,185.3</span></div>
-    <div class="sub2 segs"><span class="seg seg0">2차 분할 익절</span><i class="dot"> · </i><span class="seg">손절가는 진입가로</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +5.7%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">2차 분할 익절</span><i class="dot"> · </i><span class="seg mx">손절가는 진입가로</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +5.7%</span></div></div>
     <div class="r"><div class="roi up num">+57.34%</div><a class="ev" href="https://t.me/REALchunbae/2765" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-08-14</div>
     <div class="p"><span class="side lng">롱 125×</span><span class="num">58,835 → 60,880.1</span></div>
@@ -1636,7 +1642,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi dn num" style="font-size:13px">손절</div><a class="ev" href="https://t.me/REALchunbae/2744" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-07-11</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 2차 익절가 도착</div>
-    <div class="sub2 segs"><span class="seg seg0">"2차익절가 도착"</span><i class="dot"> · </i><span class="seg">자리 안내 글(#2739)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"2차익절가 도착"</span><i class="dot"> · </i><span class="seg mx">자리 안내 글(#2739)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2740" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-07-01</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 2차 익절가 도달</div>
@@ -1644,27 +1650,27 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2735" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-06-25</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 1차 익절가 도착</div>
-    <div class="sub2 segs"><span class="seg seg0">"1차익절가 도착"</span><i class="dot"> · </i><span class="seg">자리 안내 글(#2733)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"1차익절가 도착"</span><i class="dot"> · </i><span class="seg mx">자리 안내 글(#2733)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2734" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-06-05</div>
     <div class="p"><span class="side lng">롱 5×</span><span class="num">BNB 569 → 699.99</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +115.10%(실현 표기)</span><i class="dot"> · </i><span class="seg">가격 +23.0%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +115.10%(실현 표기)</span><i class="dot"> · </i><span class="seg mx">가격 +23.0%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2726" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-05-10</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">60,958.9 → 63,026.7</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +33.92%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 1장</span><i class="dot"> · </i><span class="seg">가격 +3.4%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +33.92%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 1장</span><i class="dot"> · </i><span class="seg mx">가격 +3.4%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2711" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-04-28</div>
     <div class="p"><span class="side lng">롱</span>BTC 분할 익절 후 보유</div>
-    <div class="sub2 segs"><span class="seg seg0">"노란 박스에서 잡은 것만 분할익절후 들고 있는 상태"</span><i class="dot"> · </i><span class="seg">관점 글 속 보고</span><i class="dot"> · </i><span class="seg">카드 없음(차트만)</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"노란 박스에서 잡은 것만 분할익절후 들고 있는 상태"</span><i class="dot"> · </i><span class="seg mx">관점 글 속 보고</span><i class="dot"> · </i><span class="seg">카드 없음(차트만)</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2707" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-03-06</div>
     <div class="p"><span class="side etc">매수</span>CHR 손절</div>
-    <div class="sub2 segs"><span class="seg seg0">"CHR은 손절나갔습니다"</span><i class="dot"> · </i><span class="seg">차트만</span><i class="dot"> · </i><span class="seg">수익률 카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"CHR은 손절나갔습니다"</span><i class="dot"> · </i><span class="seg mx">차트만</span><i class="dot"> · </i><span class="seg">수익률 카드 없음</span></div></div>
     <div class="r"><div class="roi dn num" style="font-size:13px">손절</div><a class="ev" href="https://t.me/REALchunbae/2668" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-02-14</div>
     <div class="p"><span class="side lng">롱 10×</span><span class="num">49,017.4 → 50,870</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +37.79%(실현 표기)</span><i class="dot"> · </i><span class="seg">가격 +3.8%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +37.79%(실현 표기)</span><i class="dot"> · </i><span class="seg mx">가격 +3.8%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2662" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-02-09</div>
     <div class="p"><span class="side lng">롱</span>OCEAN 롱 절반 익절</div>
@@ -1672,7 +1678,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2659" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-02-06</div>
     <div class="p"><span class="side sht">숏 33×</span><span class="num">43,444.10 → 42,595.10</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"비트는 일단 반익했고"</span><i class="dot"> · </i><span class="seg"><span class="nw">2024-01-31</span> 절반 익절(#2648)과 같은 숏 자리</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +2.0%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"비트는 일단 반익했고"</span><i class="dot"> · </i><span class="seg mx"><span class="nw">2024-01-31</span> 절반 익절(#2648)과 같은 숏 자리</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +2.0%</span></div></div>
     <div class="r"><div class="roi up num">+65.56%</div><a class="ev" href="https://t.me/REALchunbae/2654" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-02-02</div>
     <div class="p"><span class="side lng">롱</span>ETH 롱 절반 익절</div>
@@ -1680,7 +1686,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2652" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-01-31</div>
     <div class="p"><span class="side sht">숏 27×</span><span class="num">43,761.49 → 42,381.90</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"새벽 FOMC 영향으로 일단 반익했습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +3.2%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"새벽 FOMC 영향으로 일단 반익했습니다"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +3.2%</span></div></div>
     <div class="r"><div class="roi up num">+87.72%</div><a class="ev" href="https://t.me/REALchunbae/2648" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-01-23</div>
     <div class="p"><span class="side etc">—</span>BTC·ETH 손절</div>
@@ -1688,7 +1694,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi dn num" style="font-size:13px">손절</div><a class="ev" href="https://t.me/REALchunbae/2639" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-01-09</div>
     <div class="p"><span class="side lng">롱 20×</span><span class="num">43,758.6 → 46,552.2</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 «계획대로 관점 변함 없습니다»(결과 낱말 없음)</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +127.68%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 1장</span><i class="dot"> · </i><span class="seg">가격 +6.4%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 «계획대로 관점 변함 없습니다»(결과 낱말 없음)</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +127.68%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 1장</span><i class="dot"> · </i><span class="seg mx">가격 +6.4%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2617" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2024-01-02</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 3차 익절가 도착</div>
@@ -1701,11 +1707,11 @@ body.has-dock .wrap{padding-bottom:96px}
 <div class="list">
   <div class="it"><div class="l"><div class="d num">2023-12-18</div>
     <div class="p"><span class="side etc">매수</span>GMT 손절</div>
-    <div class="sub2 segs"><span class="seg seg0">"GMT는 손절 나갔습니다"</span><i class="dot"> · </i><span class="seg">차트만</span><i class="dot"> · </i><span class="seg">수익률 카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"GMT는 손절 나갔습니다"</span><i class="dot"> · </i><span class="seg mx">차트만</span><i class="dot"> · </i><span class="seg">수익률 카드 없음</span></div></div>
     <div class="r"><div class="roi dn num" style="font-size:13px">손절</div><a class="ev" href="https://t.me/REALchunbae/2593" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-12-08</div>
     <div class="p"><span class="side lng">롱 20×</span><span class="num">OP 1.7386 → 2.00</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +300.63%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 1장</span><i class="dot"> · </i><span class="seg">가격 +15.0%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +300.63%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 1장</span><i class="dot"> · </i><span class="seg mx">가격 +15.0%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2577" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-12-06</div>
     <div class="p"><span class="side sht">숏</span>BTC 숏 손절</div>
@@ -1713,7 +1719,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi dn num" style="font-size:13px">손절</div><a class="ev" href="https://t.me/REALchunbae/2570" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-11-29</div>
     <div class="p"><span class="side lng">롱 100×</span><span class="num">36,925.6 → 37,371.9</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +120.86%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 카드가 회원 인증 목록에도 있음</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 1장</span><i class="dot"> · </i><span class="seg">가격 +1.2%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +120.86%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 카드가 회원 인증 목록에도 있음</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 1장</span><i class="dot"> · </i><span class="seg mx">가격 +1.2%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2564" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-11-11</div>
     <div class="p"><span class="side etc">현물</span>RUNE 현물 모든 익절가 도착</div>
@@ -1721,7 +1727,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2542" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-11-10</div>
     <div class="p"><span class="side sht">숏 5×</span><span class="num">ETH 2,047 → 1,981.7</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +15.95%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 BTC 숏 미실현 표기 카드</span><i class="dot"> · </i><span class="seg">가격 +3.2%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +15.95%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 BTC 숏 미실현 표기 카드</span><i class="dot"> · </i><span class="seg mx">가격 +3.2%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2536" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-11-09</div>
     <div class="p"><span class="side etc">현물</span>RUNE 1차 익절가 도착</div>
@@ -1733,19 +1739,19 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2522" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-10-16</div>
     <div class="p"><span class="side lng">롱 48×</span><span class="num">26,834.7 → 29,323.3</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +445.14%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 ETH 롱 미실현 표기 카드</span><i class="dot"> · </i><span class="seg">가격 +9.3%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +445.14%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 ETH 롱 미실현 표기 카드</span><i class="dot"> · </i><span class="seg mx">가격 +9.3%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2517" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-10-16</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 3차 익절가 도착</div>
-    <div class="sub2 segs"><span class="seg seg0">"3차 익절가 도착"</span><i class="dot"> · </i><span class="seg">같은 자리(#2507) 3차</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"3차 익절가 도착"</span><i class="dot"> · </i><span class="seg mx">같은 자리(#2507) 3차</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2514" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-10-14</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 2차 익절가 도착</div>
-    <div class="sub2 segs"><span class="seg seg0">"2차 익절가 도착"</span><i class="dot"> · </i><span class="seg">같은 자리(#2507) 2차</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"2차 익절가 도착"</span><i class="dot"> · </i><span class="seg mx">같은 자리(#2507) 2차</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2512" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-10-12</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 익절가 도착</div>
-    <div class="sub2 segs"><span class="seg seg0">"익절가 도착"</span><i class="dot"> · </i><span class="seg">자리 안내 글(#2507)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"익절가 도착"</span><i class="dot"> · </i><span class="seg mx">자리 안내 글(#2507)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2508" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-10-05</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 실현 카드 2장</div>
@@ -1757,15 +1763,15 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2482" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-09-20</div>
     <div class="p"><span class="side lng">롱 5×</span><span class="num">BNX 0.2243 → 0.2311</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +15.15%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 1장</span><i class="dot"> · </i><span class="seg">가격 +3.0%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +15.15%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 1장</span><i class="dot"> · </i><span class="seg mx">가격 +3.0%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2477" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-09-20</div>
     <div class="p"><span class="side lng">롱 20×</span><span class="num">24,944.00 → 27,298.6</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 «비트코인 매매 계획»(결과 낱말 없음)</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +188.78%(실현 표기)</span><i class="dot"> · </i><span class="seg">가격 +9.4%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 «비트코인 매매 계획»(결과 낱말 없음)</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +188.78%(실현 표기)</span><i class="dot"> · </i><span class="seg mx">가격 +9.4%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2475" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-09-12</div>
     <div class="p"><span class="side lng">롱 20×</span><span class="num">ETH 1,550.00 → 1,583.24</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +42.88%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글의 다른 카드 100× +255.29%(같은 카드가 회원 인증 목록에도 있음)</span><i class="dot"> · </i><span class="seg">가격 +2.1%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +42.88%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글의 다른 카드 100× +255.29%(같은 카드가 회원 인증 목록에도 있음)</span><i class="dot"> · </i><span class="seg mx">가격 +2.1%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2468" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-09-12</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 실현 카드 2장</div>
@@ -1773,31 +1779,31 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2463" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-09-11</div>
     <div class="p"><span class="side sht">숏 20×</span><span class="num">26,101.7 → 25,294.5</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +61.85%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 2장</span><i class="dot"> · </i><span class="seg">가격 +3.1%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +61.85%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 2장</span><i class="dot"> · </i><span class="seg mx">가격 +3.1%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2455" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-08-22</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 익절가 도착</div>
-    <div class="sub2 segs"><span class="seg seg0">"익절가 도착"</span><i class="dot"> · </i><span class="seg">자리 안내 글(#2415)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"익절가 도착"</span><i class="dot"> · </i><span class="seg mx">자리 안내 글(#2415)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2417" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-08-17</div>
     <div class="p"><span class="side lng">롱 200×</span><span class="num">28,302.0 → 28,592.6</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"익절가 도착"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기 · 공정가)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +1.0%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"익절가 도착"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기 · 공정가)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +1.0%</span></div></div>
     <div class="r"><div class="roi up num">+201.32%</div><a class="ev" href="https://t.me/REALchunbae/2404" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-08-08</div>
     <div class="p"><span class="side lng">롱 100×</span><span class="num">28,835.75 → 29,189.00</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +122.50%(실현 표기)</span><i class="dot"> · </i><span class="seg">가격 +1.2%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +122.50%(실현 표기)</span><i class="dot"> · </i><span class="seg mx">가격 +1.2%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2374" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-08-02</div>
     <div class="p"><span class="side lng">롱 100×</span><span class="num">28,834.50 → 29,186.00</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +121.90%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 2장</span><i class="dot"> · </i><span class="seg">가격 +1.2%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +121.90%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 2장</span><i class="dot"> · </i><span class="seg mx">가격 +1.2%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2362" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-07-14</div>
     <div class="p"><span class="side lng">롱 25×</span><span class="num">ZEC 28.52 → 32.76</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"ZEC 모든익절가 도착"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)는 사진 글(#2306)에</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +14.9%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"ZEC 모든익절가 도착"</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)는 사진 글(#2306)에</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +14.9%</span></div></div>
     <div class="r"><div class="roi up num">+371.25%</div><a class="ev" href="https://t.me/REALchunbae/2305" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-06-21</div>
     <div class="p"><span class="side lng">롱 20×</span><span class="num">LINA 0.01364 → 0.01605</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"LINA 2차익절가 도착"</span><i class="dot"> · </i><span class="seg">같은 자리 2차</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)는 사진 글(#2258)에</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +17.7% ※카드 표기 그대로(계산값 +353.4%와 상이)</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"LINA 2차익절가 도착"</span><i class="dot"> · </i><span class="seg mx">같은 자리 2차</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)는 사진 글(#2258)에</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +17.7% ※카드 표기 그대로(계산값 +353.4%와 상이)</span></div></div>
     <div class="r"><div class="roi up num">+301.54%</div><a class="ev" href="https://t.me/REALchunbae/2257" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-06-20</div>
     <div class="p"><span class="side lng">롱</span>LINA 1차 익절가 도착</div>
@@ -1813,7 +1819,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2218" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-06-03</div>
     <div class="p"><span class="side lng">롱 100×</span><span class="num">ETH 1,880.82 → 1,906.04</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"도착"</span><i class="dot"> · </i><span class="seg">앞 글은 방향 예상(#2192 · 숫자 계획 없음)</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +1.3%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"도착"</span><i class="dot"> · </i><span class="seg">앞 글은 방향 예상(#2192 · 숫자 계획 없음)</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +1.3%</span></div></div>
     <div class="r"><div class="roi up num">+132.27%</div><a class="ev" href="https://t.me/REALchunbae/2199" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-05-26</div>
     <div class="p"><span class="side lng">롱</span>BTC 롱 익절(청산 선언)</div>
@@ -1821,7 +1827,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2163" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-05-24</div>
     <div class="p"><span class="side lng">롱 100×</span><span class="num">ETH 1,812.20 → 1,802.97</span></div>
-    <div class="sub2 segs"><span class="seg seg0">손절 선언("손절 하겠습니다")</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 -0.5%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">손절 선언("손절 하겠습니다")</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 -0.5%</span></div></div>
     <div class="r"><div class="roi dn num">-51.22%</div><a class="ev" href="https://t.me/REALchunbae/2156" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-05-19</div>
     <div class="p"><span class="side lng">롱 25×</span><span class="num">INJ 6.051684 → 7.024</span></div>
@@ -1829,7 +1835,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num">+346.06%</div><a class="ev" href="https://t.me/REALchunbae/2133" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-05-18</div>
     <div class="p"><span class="side lng">롱 125×</span><span class="num">26,600.00 → 27,093.70</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"익절가 도착"</span><i class="dot"> · </i><span class="seg"><span class="nw">2023-05-17</span> BTC 스윙 자리 안내(#2122)의 1차 익절가</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)는 사진 글(#2124)에</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +1.9%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"익절가 도착"</span><i class="dot"> · </i><span class="seg mx"><span class="nw">2023-05-17</span> BTC 스윙 자리 안내(#2122)의 1차 익절가</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)는 사진 글(#2124)에</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg mx">가격 +1.9%</span></div></div>
     <div class="r"><div class="roi up num">+227.77%</div><a class="ev" href="https://t.me/REALchunbae/2123" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-05-17</div>
     <div class="p"><span class="side lng">롱</span><span class="num">BTC 스윙 26,600 · 26,100</span></div>
@@ -1849,11 +1855,11 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2074" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-04-29</div>
     <div class="p"><span class="side lng">롱</span>BCH 익절가 도착</div>
-    <div class="sub2 segs"><span class="seg seg0">"익절가 도착"</span><i class="dot"> · </i><span class="seg">자리 안내 글(#2067)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"익절가 도착"</span><i class="dot"> · </i><span class="seg mx">자리 안내 글(#2067)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/2072" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-04-26</div>
     <div class="p"><span class="side lng">롱 75×</span><span class="num">LTC 87.00 → 89.58</span></div>
-    <div class="sub2 segs"><span class="seg seg0">"도착"</span><i class="dot"> · </i><span class="seg"><span class="nw">2023-04-23</span> 자리 안내 글(#2017)의 익절가 도착 보고</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)는 12분 전 사진 글(#2031)에</span><i class="dot"> · </i><span class="seg">카드 시점 가격 89.58은 1차 익절가 90에 못 미침</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +3.0% ※카드 표기 그대로(계산값 +222.4%와 상이)</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"도착"</span><i class="dot"> · </i><span class="seg mx"><span class="nw">2023-04-23</span> 자리 안내 글(#2017)의 익절가 도착 보고</span><i class="dot"> · </i><span class="seg">카드(미실현 표기)는 12분 전 사진 글(#2031)에</span><i class="dot"> · </i><span class="seg">카드 시점 가격 89.58은 1차 익절가 90에 못 미침</span><i class="dot"> · </i><span class="seg">카드 계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">가격 +3.0% ※카드 표기 그대로(계산값 +222.4%와 상이)</span></div></div>
     <div class="r"><div class="roi up num">+214.93%</div><a class="ev" href="https://t.me/REALchunbae/2032" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-04-23</div>
     <div class="p"><span class="side lng">롱</span><span class="num">LTC 87 · 81</span></div>
@@ -1861,15 +1867,15 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi zr num" style="font-size:13px">자리 안내</div><a class="ev" href="https://t.me/REALchunbae/2017" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-04-04</div>
     <div class="p"><span class="side lng">롱</span>WOO 2차 익절가 도착</div>
-    <div class="sub2 segs"><span class="seg seg0">"WOO 2차익절가 도착"</span><i class="dot"> · </i><span class="seg">같은 자리 2차</span><i class="dot"> · </i><span class="seg">카드 없음(차트만)</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"WOO 2차익절가 도착"</span><i class="dot"> · </i><span class="seg mx">같은 자리 2차</span><i class="dot"> · </i><span class="seg">카드 없음(차트만)</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/1973" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2023-03-30</div>
     <div class="p"><span class="side lng">롱</span>WOO 1차 익절가 도착</div>
     <div class="sub2 segs"><span class="seg seg0">"WOO 1차 익절가 도착"</span><i class="dot"> · </i><span class="seg">카드 없음(차트만)</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/1956" target="_blank">원문 보기</a></div></div>
 </div>
-<div class="band snts" style="border-left-color:var(--gray)"><span class="snt">2023년은 자리 안내 글(매수가·익절가·손절가)이나 방향 예상 글(차트 선)을 올리고, 그 값에 가격이 닿으면 <b>«도착»으로 보고</b>했습니다.</span> <span class="snt">결과를 적은 본문 없이 카드만 올린 글도 있었습니다.</span>
-<span class="snt">승률은 2026년 공식 보고만 집계하므로, 이 해의 기록은 승률 계산에 넣지 않았습니다.</span></div>
+<div class="band snts mc" style="border-left-color:var(--gray)"><span class="snt">2023년은 자리 안내 글(매수가·익절가·손절가)이나 방향 예상 글(차트 선)을 올리고, 그 값에 가격이 닿으면 <b>«도착»으로 보고</b>했습니다.</span> <span class="snt">결과를 적은 본문 없이 카드만 올린 글도 있었습니다.</span>
+<span class="snt mx">승률은 2026년 공식 보고만 집계하므로, 이 해의 기록은 승률 계산에 넣지 않았습니다.</span></div>
 </div>
 
 <div class="ypane" id="y2022">
@@ -1884,15 +1890,15 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi dn num" style="font-size:13px">손절</div><a class="ev" href="https://t.me/REALchunbae/1371" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-10-27</div>
     <div class="p"><span class="side lng">롱 30×</span><span class="num">APE 4.787 → 4.994</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +127.41%(실현 표기)</span><i class="dot"> · </i><span class="seg">앞 글(#1295)은 APE 롱 자리 안내</span><i class="dot"> · </i><span class="seg">가격 +4.3%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 없음</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +127.41%(실현 표기)</span><i class="dot"> · </i><span class="seg mx">앞 글(#1295)은 APE 롱 자리 안내</span><i class="dot"> · </i><span class="seg mx">가격 +4.3%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/1296" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-30</div>
     <div class="p"><span class="side sht">숏 40×</span><span class="num">19,551.69 → 19,210.92</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 «달다...달어»(결과 낱말 없음)</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +69.71%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 ETH 숏 41× +60.22%(실현 표기)·XRP 숏 15× +66.10%(미실현 표기) 카드</span><i class="dot"> · </i><span class="seg">가격 +1.7%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 «달다...달어»(결과 낱말 없음)</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +69.71%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 ETH 숏 41× +60.22%(실현 표기)·XRP 숏 15× +66.10%(미실현 표기) 카드</span><i class="dot"> · </i><span class="seg mx">가격 +1.7%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/903" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-26</div>
     <div class="p"><span class="side sht">숏 10×</span><span class="num">19,210.00 → 18,987.50</span></div>
-    <div class="sub2 segs"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 «비트 숏»(결과 낱말 없음)</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +11.58%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 3장</span><i class="dot"> · </i><span class="seg">가격 +1.2%</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">카드만</span><i class="dot"> · </i><span class="seg">본문 «비트 숏»(결과 낱말 없음)</span><i class="dot"> · </i><span class="seg">계정 확인 안 됨</span><i class="dot"> · </i><span class="seg">카드 표기 +11.58%(실현 표기)</span><i class="dot"> · </i><span class="seg">같은 글에 미실현 표기 카드 3장</span><i class="dot"> · </i><span class="seg mx">가격 +1.2%</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/807" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-22</div>
     <div class="p"><span class="side sht">숏</span>ALGO·AUDIO 숏 익절</div>
@@ -1904,19 +1910,19 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/718" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-19</div>
     <div class="p"><span class="side etc">일기</span>익절 6 · 손절 0</div>
-    <div class="sub2 segs"><span class="seg seg0">익절 비트숏·이더숏·리플롱·비트롱·엑시롱·아톰롱 / 손절 없음</span><i class="dot"> · </i><span class="seg">이오스는 «이익실현 후 스탑로스»로 적혀 있어 셈에 넣지 않음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">익절 비트숏·이더숏·리플롱·비트롱·엑시롱·아톰롱 / 손절 없음</span><i class="dot"> · </i><span class="seg mx">이오스는 «이익실현 후 스탑로스»로 적혀 있어 셈에 넣지 않음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/712" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-17</div>
     <div class="p"><span class="side lng">롱</span>BTC 단타 롱 익절</div>
-    <div class="sub2 segs"><span class="seg seg0">"단타롱 포지션은 익절 하였습니다"</span><i class="dot"> · </i><span class="seg">"박스하단 19.3 부근에서 약반등이 나왔습니다"(19.3은 19,300달러대)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"단타롱 포지션은 익절 하였습니다"</span><i class="dot"> · </i><span class="seg mx">"박스하단 19.3 부근에서 약반등이 나왔습니다"(19.3은 19,300달러대)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/647" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-17</div>
     <div class="p"><span class="side etc">일기</span>익절 4 · 손절 0</div>
-    <div class="sub2 segs"><span class="seg seg0">익절 현물 스텍스</span><i class="dot"> · </i><span class="seg">선물 체인링크·SKL·APE / 손절 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">익절 현물 스텍스</span><i class="dot"> · </i><span class="seg mx">선물 체인링크·SKL·APE / 손절 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/640" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-16</div>
     <div class="p"><span class="side etc">일기</span>익절 7 · 손절 0</div>
-    <div class="sub2 segs"><span class="seg seg0">익절 선물 숏 에이다·폴카닷·니어·이클·아발란체·에이프</span><i class="dot"> · </i><span class="seg">선물 롱 갈(GAL) / 손절 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">익절 선물 숏 에이다·폴카닷·니어·이클·아발란체·에이프</span><i class="dot"> · </i><span class="seg mx">선물 롱 갈(GAL) / 손절 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/628" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-15</div>
     <div class="p"><span class="side etc">일기</span>익절 3</div>
@@ -1928,7 +1934,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절·손절</div><a class="ev" href="https://t.me/REALchunbae/485" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-13</div>
     <div class="p"><span class="side etc">일기</span>익절 5 · 손절 0</div>
-    <div class="sub2 segs"><span class="seg seg0">익절 reef숏·솔라 현물·스톰 현물·이클 롱·비트숏 / 손절 없음</span><i class="dot"> · </i><span class="seg">같은 일기의 본절(WOO)은 따로 행으로 둠</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">익절 reef숏·솔라 현물·스톰 현물·이클 롱·비트숏 / 손절 없음</span><i class="dot"> · </i><span class="seg mx">같은 일기의 본절(WOO)은 따로 행으로 둠</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/439" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-13</div>
     <div class="p"><span class="side etc">—</span>WOO 본절</div>
@@ -1944,7 +1950,7 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/343" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-10</div>
     <div class="p"><span class="side etc">일기</span>익절 1 · 손절 0</div>
-    <div class="sub2 segs"><span class="seg seg0">익절 아발란체 롱 / 손절 없음</span><i class="dot"> · </i><span class="seg">같은 일기의 본절(hnt숏)은 따로 행으로 둠</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">익절 아발란체 롱 / 손절 없음</span><i class="dot"> · </i><span class="seg mx">같은 일기의 본절(hnt숏)은 따로 행으로 둠</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/320" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-10</div>
     <div class="p"><span class="side sht">숏</span>HNT 숏 본절</div>
@@ -1960,11 +1966,11 @@ body.has-dock .wrap{padding-bottom:96px}
     <div class="r"><div class="roi up num" style="font-size:13px">익절·손절</div><a class="ev" href="https://t.me/REALchunbae/253" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-08</div>
     <div class="p"><span class="side sht">숏</span>ETH 숏 본절</div>
-    <div class="sub2 segs"><span class="seg seg0">"이더숏 짧먹후 본절 로스"</span><i class="dot"> · </i><span class="seg">사진 속 일기장 «이더는 이미 아까 반익하고 본절로스»는 일부 익절 뒤 남은 물량을 본절로 끝냈다는 뜻</span><i class="dot"> · </i><span class="seg">BTC 숏 손절과 ETH 숏 일부 익절은 그날 일기(#253)에 들어 있음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"이더숏 짧먹후 본절 로스"</span><i class="dot"> · </i><span class="seg mx">사진 속 일기장 «이더는 이미 아까 반익하고 본절로스»는 일부 익절 뒤 남은 물량을 본절로 끝냈다는 뜻</span><i class="dot"> · </i><span class="seg mx">BTC 숏 손절과 ETH 숏 일부 익절은 그날 일기(#253)에 들어 있음</span></div></div>
     <div class="r"><div class="roi zr num" style="font-size:13px">본절</div><a class="ev" href="https://t.me/REALchunbae/239" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-07</div>
     <div class="p"><span class="side lng">롱</span>LTC 롱 단타 익절</div>
-    <div class="sub2 segs"><span class="seg seg0">"라이트코인 다 채웠습니다 익절 ㅊㅊ"</span><i class="dot"> · </i><span class="seg">앞서 목표가 다섯 곳 도착 보고(#213 · 3번 목표가 줄 없음)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
+    <div class="sub2 segs mc"><span class="seg seg0">"라이트코인 다 채웠습니다 익절 ㅊㅊ"</span><i class="dot"> · </i><span class="seg mx">앞서 목표가 다섯 곳 도착 보고(#213 · 3번 목표가 줄 없음)</span><i class="dot"> · </i><span class="seg">카드 없음</span></div></div>
     <div class="r"><div class="roi up num" style="font-size:13px">익절</div><a class="ev" href="https://t.me/REALchunbae/221" target="_blank">원문 보기</a></div></div>
   <div class="it"><div class="l"><div class="d num">2022-09-07</div>
     <div class="p"><span class="side etc">일기</span>익절 3 · 손절 0</div>
@@ -1986,8 +1992,8 @@ body.has-dock .wrap{padding-bottom:96px}
 <div class="band snts" style="border-left-color:var(--gray)"><span class="snt">2022년 9월에는 <b>매일 '매매 일기'</b>로 그날 익절·손절한 코인을 이름만 적었고, 그 밖의 결과는 결과 글과 카드 사진으로 알렸습니다.</span>
 <span class="snt">승률은 2026년 공식 보고만 집계해 이 해는 넣지 않았지만, <b>손절도 그대로 적었습니다.</b></span></div>
 </div>
-<div class="band snts" style="border-left-color:var(--gray)"><span class="snt"><b>지난 기록에 대해.</b></span> <span class="snt">2022~2025년 연구소 채널에서 지워진 글 1,333개(글 번호 기준 · 대부분 2022년 9~11월)는 원문을 볼 수 없어 싣지 못했습니다.</span>
-<span class="snt">카드에 찍힌 계정의 주인은 원문만으로 확인할 수 없어, 카드 값을 쓴 행에는 «계정 확인 안 됨»을 적었습니다.</span> <span class="snt">결과를 적은 본문 없이 카드만 올린 글과, 한 글에 카드가 여러 장이라 어느 카드가 그 결과인지 원문으로 가를 수 없는 글은 수익률 칸을 숫자 없이 «익절»로 두고 카드 값은 설명에 적었습니다.</span> <span class="snt">회원 인증 목록에도 있는 카드는 «같은 카드가 회원 인증 목록에도 있음»으로 적고, 그 행도 수익률 칸을 숫자 없이 «익절»로 두었습니다.</span>
+<div class="band snts mc" style="border-left-color:var(--gray)"><span class="snt"><b>지난 기록에 대해.</b></span> <span class="snt">2022~2025년 연구소 채널에서 지워진 글 1,333개(글 번호 기준 · 대부분 2022년 9~11월)는 원문을 볼 수 없어 싣지 못했습니다.</span>
+<span class="snt">카드에 찍힌 계정의 주인은 원문만으로 확인할 수 없어, 카드 값을 쓴 행에는 «계정 확인 안 됨»을 적었습니다.</span> <span class="snt">결과를 적은 본문 없이 카드만 올린 글과, 한 글에 카드가 여러 장이라 어느 카드가 그 결과인지 원문으로 가를 수 없는 글은 수익률 칸을 숫자 없이 «익절»로 두고 카드 값은 설명에 적었습니다.</span> <span class="snt mx">회원 인증 목록에도 있는 카드는 «같은 카드가 회원 인증 목록에도 있음»으로 적고, 그 행도 수익률 칸을 숫자 없이 «익절»로 두었습니다.</span>
 <span class="snt">«실현 표기» 카드는 청산 값이 찍힌 카드이고, «미실현 표기» 카드의 값은 카드를 찍은 순간의 현재가·공정가(거래소 평가 가격) 기준 평가값이라 실제로 판 값과 다를 수 있습니다.</span>
 <span class="snt">«도착»·«도달» 행은 적어 둔 익절가·목표가(방향 예상 글의 차트 선 포함)에 가격이 닿았다는 보고를 익절로 적은 것이고, 그 값에 판 기록은 원문에 없습니다.</span></div>
 
@@ -2091,5 +2097,11 @@ document.querySelectorAll('.ytab').forEach(function(b){
   if(endc) new IntersectionObserver(function(es){es.forEach(function(e){endVis=e.isIntersecting}); up();}).observe(endc);
 })();
 </script>
-</body>
+<script>/* v59 휴대폰 접기 */(function(){var mq=window.matchMedia?matchMedia('(max-width:520px)'):null;
+function apply(){document.documentElement.classList.toggle('mfold',!!(mq&&mq.matches))}
+function init(){var cs=document.querySelectorAll('.mc');for(var i=0;i<cs.length;i++){(function(c){if(c.querySelector('.mmore'))return;
+var lab=c.classList.contains('cap')?'집계 기준 자세히':'자세히';var b=document.createElement('button');b.type='button';b.className='mmore';b.textContent=lab+' ▾';
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var o=c.classList.toggle('open');b.textContent=o?'접기 ▴':lab+' ▾'});c.appendChild(b)})(cs[i])}
+apply();if(mq){if(mq.addEventListener)mq.addEventListener('change',apply);else if(mq.addListener)mq.addListener(apply)}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script></body>
 </html>
